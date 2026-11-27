@@ -1,0 +1,348 @@
+
+/* =====================================
+   HOSPITAL INOVA SAÚDE
+   TELA DE LOGIN
+   IDENTIDADE VISUAL PREMIUM
+   AZUL-PETROLEO | ESMERALDA | CHAMPAGNE
+===================================== */
+
+:root {
+    --primary: #205B5A;
+    --primary-dark: #123C42;
+    --primary-medium: #347C70;
+    --primary-light: #E8F1EF;
+
+    --gold: #C5A46D;
+    --gold-light: #F5EFE3;
+
+    --background: #F5F3EE;
+    --white: #FFFFFF;
+    --dark: #20383A;
+    --text: #526968;
+    --muted: #899B98;
+    --border: #DFE7E2;
+
+    --shadow: 0 20px 60px rgba(18, 60, 66, 0.14);
+}
+
+/* =====================================
+   RESET GERAL
+===================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* =====================================
+   FUNDO
+===================================== */
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+
+    background:
+        radial-gradient(circle at 15% 20%, rgba(197,164,109,.13), transparent 30%),
+        radial-gradient(circle at 85% 80%, rgba(52,124,112,.15), transparent 35%),
+        linear-gradient(135deg, #123C42, #205B5A, #347C70);
+
+    color: var(--dark);
+    position: relative;
+    overflow-x: hidden;
+}
+
+/* DETALHES DECORATIVOS DO FUNDO */
+
+body::before {
+    content: "";
+    position: fixed;
+    width: 420px;
+    height: 420px;
+    border: 1px solid rgba(197,164,109,.18);
+    border-radius: 50%;
+    top: -190px;
+    right: -100px;
+    pointer-events: none;
+}
+
+body::after {
+    content: "";
+    position: fixed;
+    width: 300px;
+    height: 300px;
+    border: 1px solid rgba(255,255,255,.10);
+    border-radius: 50%;
+    bottom: -150px;
+    left: -100px;
+    pointer-events: none;
+}
+
+/* =====================================
+   CARD PRINCIPAL
+===================================== */
+
+.card {
+    width: 100%;
+    max-width: 430px;
+    padding: 40px 35px;
+    background: #FFFFFF;
+    border-radius: 20px;
+    text-align: center;
+    border: 1px solid rgba(197,164,109,.45);
+    border-top: 4px solid var(--gold);
+    box-shadow: var(--shadow);
+    animation: aparecer .7s ease;
+    position: relative;
+    z-index: 1;
+}
+
+/* =====================================
+   ANIMAÇÃO
+===================================== */
+
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =====================================
+   LOGO
+===================================== */
+
+.logo {
+    width: 125px;
+    height: 125px;
+    object-fit: contain;
+    display: block;
+    margin: 0 auto 20px;
+    transition: transform .3s ease;
+}
+
+.logo:hover {
+    transform: scale(1.04);
+}
+
+/* =====================================
+   TÍTULO
+===================================== */
+
+h1 {
+    color: var(--primary-dark);
+    font-size: 29px;
+    margin-bottom: 10px;
+    font-weight: 800;
+    letter-spacing: -.5px;
+}
+
+.card > p {
+    color: var(--text);
+    font-size: 14px;
+    margin-bottom: 32px;
+    line-height: 1.6;
+}
+
+/* =====================================
+   FORMULÁRIO
+===================================== */
+
+form {
+    width: 100%;
+}
+
+/* =====================================
+   CAMPOS
+===================================== */
+
+.input-group {
+    position: relative;
+    margin-bottom: 25px;
+    text-align: left;
+}
+
+.input-group input {
+    width: 100%;
+    height: 55px;
+    padding: 15px;
+    border: 1px solid #DCE6E0;
+    border-radius: 10px;
+    outline: none;
+    background: #FAFBF9;
+    color: var(--dark);
+    font-size: 15px;
+    transition: all .3s ease;
+}
+
+/* EFEITO DE FOCO */
+
+.input-group input:focus {
+    border-color: var(--emerald, #347C70);
+    background: #FFFFFF;
+    box-shadow: 0 0 0 4px rgba(52,124,112,.12);
+}
+
+/* LABEL FLUTUANTE */
+
+.input-group label {
+    position: absolute;
+    left: 15px;
+    top: 17px;
+    color: #899B98;
+    font-size: 14px;
+    pointer-events: none;
+    transition: .3s;
+    background: transparent;
+}
+
+/* LABEL SOBE AO DIGITAR */
+
+.input-group input:focus ~ label,
+.input-group input:valid ~ label {
+    top: -9px;
+    left: 12px;
+    padding: 0 5px;
+    font-size: 12px;
+    color: var(--primary);
+    background: #FFFFFF;
+    font-weight: 700;
+}
+
+/* =====================================
+   BOTÃO ENTRAR
+===================================== */
+
+button {
+    width: 100%;
+    height: 53px;
+    margin-top: 5px;
+    border: none;
+    border-radius: 10px;
+
+    background: linear-gradient(
+        120deg,
+        #205B5A,
+        #347C70
+    );
+
+    color: #FFFFFF;
+    font-size: 15px;
+    font-weight: 750;
+    cursor: pointer;
+    transition: all .3s ease;
+
+    box-shadow: 0 5px 15px rgba(32,91,90,.18);
+}
+
+button:hover {
+    background: linear-gradient(
+        120deg,
+        #123C42,
+        #205B5A
+    );
+
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(18,60,66,.23);
+}
+
+button:active {
+    transform: scale(.98);
+}
+
+/* =====================================
+   RODAPÉ
+===================================== */
+
+.footer {
+    margin-top: 30px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+/* DETALHE DOURADO */
+
+.footer::before {
+    content: "";
+    display: block;
+    width: 40px;
+    height: 2px;
+    background: var(--gold);
+    margin: -21px auto 19px;
+}
+
+/* =====================================
+   SELEÇÃO DE TEXTO
+===================================== */
+
+::selection {
+    background: var(--primary);
+    color: #FFFFFF;
+}
+
+/* =====================================
+   FOCO ACESSÍVEL
+===================================== */
+
+button:focus-visible,
+input:focus-visible {
+    outline: 3px solid rgba(52,124,112,.28);
+    outline-offset: 3px;
+}
+
+/* =====================================
+   RESPONSIVIDADE
+===================================== */
+
+@media (max-width: 480px) {
+
+    body {
+        padding: 15px;
+    }
+
+    .card {
+        padding: 30px 22px;
+        border-radius: 16px;
+    }
+
+    .logo {
+        width: 105px;
+        height: 105px;
+    }
+
+    h1 {
+        font-size: 25px;
+    }
+}
+
+/* =====================================
+   ACABAMENTO FINAL
+===================================== */
+
+button:disabled {
+    opacity: .55;
+    cursor: not-allowed;
+    transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+    }
+}

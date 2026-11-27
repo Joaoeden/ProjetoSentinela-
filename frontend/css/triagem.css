@@ -1,0 +1,408 @@
+
+/* =========================================
+   HOSPITAL INOVA SAÚDE
+   CADASTRO DE PACIENTES - TRIAGEM
+   IDENTIDADE VISUAL PREMIUM
+   AZUL-PETRÓLEO | ESMERALDA | CHAMPAGNE
+========================================= */
+
+:root {
+    --primary: #205B5A;
+    --primary-dark: #123C42;
+    --primary-medium: #347C70;
+    --primary-light: #E8F1EF;
+
+    --gold: #C5A46D;
+    --gold-light: #F5EFE3;
+
+    --background: #F5F3EE;
+    --white: #FFFFFF;
+    --dark: #20383A;
+    --text: #526968;
+    --muted: #899B98;
+    --border: #DFE7E2;
+
+    --shadow: 0 12px 35px rgba(18, 60, 66, 0.10);
+    --radius: 16px;
+}
+
+/* =========================================
+   CONFIGURAÇÃO GERAL
+========================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+
+    background:
+        radial-gradient(circle at 10% 10%, rgba(197,164,109,.12), transparent 30%),
+        linear-gradient(135deg, #F5F3EE, #EAF1ED, #F7F6F1);
+
+    color: var(--dark);
+    min-height: 100vh;
+    padding: 35px 15px;
+}
+
+/* =========================================
+   CONTAINER PRINCIPAL
+========================================= */
+
+.container {
+    width: 100%;
+    max-width: 850px;
+    margin: 20px auto;
+    padding: 40px;
+
+    background: var(--white);
+
+    border-radius: 18px;
+    border: 1px solid var(--border);
+    border-top: 4px solid var(--gold);
+
+    box-shadow: var(--shadow);
+
+    position: relative;
+    overflow: hidden;
+
+    animation: aparecer .6s ease;
+}
+
+/* DETALHE DECORATIVO */
+
+.container::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 140px;
+    height: 140px;
+    background: radial-gradient(
+        circle,
+        rgba(197,164,109,.10),
+        transparent 70%
+    );
+    pointer-events: none;
+}
+
+/* =========================================
+   ANIMAÇÃO
+========================================= */
+
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =========================================
+   TÍTULO
+========================================= */
+
+h2 {
+    text-align: center;
+    color: var(--primary-dark);
+    font-size: 28px;
+    font-weight: 800;
+    letter-spacing: -.4px;
+
+    margin-bottom: 30px;
+    padding-bottom: 20px;
+
+    border-bottom: 1px solid var(--border);
+
+    position: relative;
+}
+
+h2::after {
+    content: "";
+    display: block;
+    width: 55px;
+    height: 3px;
+    background: var(--gold);
+    border-radius: 5px;
+
+    position: absolute;
+    bottom: -2px;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+/* =========================================
+   CAMPOS
+========================================= */
+
+input,
+select,
+textarea {
+    display: block;
+    width: 100%;
+
+    padding: 15px 16px;
+    margin-bottom: 17px;
+
+    border: 1px solid #DCE6E0;
+    border-radius: 10px;
+
+    background: #FAFBF9;
+    color: var(--dark);
+
+    font-size: 14px;
+    font-family: inherit;
+
+    outline: none;
+    transition: all .25s ease;
+}
+
+/* PLACEHOLDER */
+
+input::placeholder,
+textarea::placeholder {
+    color: #9AA9A3;
+}
+
+/* EFEITO AO CLICAR */
+
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: var(--primary-medium);
+    background: #FFFFFF;
+
+    box-shadow: 0 0 0 4px rgba(52,124,112,.11);
+}
+
+/* SELECT */
+
+select {
+    cursor: pointer;
+}
+
+select option {
+    background: #FFFFFF;
+    color: var(--dark);
+}
+
+/* =========================================
+   ÁREA DE SINTOMAS
+========================================= */
+
+textarea {
+    min-height: 130px;
+    resize: vertical;
+    line-height: 1.6;
+}
+
+/* =========================================
+   CAMPO DE FOTO
+========================================= */
+
+input[type="file"] {
+    padding: 13px;
+
+    background: #F4F8F5;
+    border: 2px dashed #B8CEC3;
+
+    cursor: pointer;
+    color: var(--text);
+
+    border-radius: 10px;
+}
+
+input[type="file"]:hover {
+    background: var(--primary-light);
+    border-color: var(--primary-medium);
+}
+
+input[type="file"]::file-selector-button {
+    background: var(--primary);
+    color: #FFFFFF;
+
+    border: none;
+    padding: 10px 15px;
+    margin-right: 12px;
+
+    border-radius: 7px;
+    cursor: pointer;
+
+    font-weight: 700;
+    transition: .25s;
+}
+
+input[type="file"]::file-selector-button:hover {
+    background: var(--primary-dark);
+}
+
+/* =========================================
+   BOTÃO CADASTRAR
+========================================= */
+
+button {
+    display: block;
+    width: 100%;
+
+    padding: 16px;
+    margin-top: 10px;
+
+    background: linear-gradient(
+        120deg,
+        #205B5A,
+        #347C70
+    );
+
+    color: #FFFFFF;
+
+    border: none;
+    border-radius: 10px;
+
+    font-size: 15px;
+    font-weight: 750;
+
+    cursor: pointer;
+    transition: all .3s ease;
+
+    box-shadow: 0 5px 15px rgba(32,91,90,.16);
+}
+
+button:hover {
+    background: linear-gradient(
+        120deg,
+        #123C42,
+        #205B5A
+    );
+
+    transform: translateY(-2px);
+
+    box-shadow: 0 8px 20px rgba(18,60,66,.22);
+}
+
+button:active {
+    transform: scale(.98);
+}
+
+/* =========================================
+   CAMPOS DE DATA
+========================================= */
+
+input[type="date"] {
+    cursor: pointer;
+}
+
+/* =========================================
+   SELEÇÃO DE TEXTO
+========================================= */
+
+::selection {
+    background: var(--primary);
+    color: #FFFFFF;
+}
+
+/* =========================================
+   BARRA DE ROLAGEM
+========================================= */
+
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #EDF2EE;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #A8C1B4;
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--primary);
+}
+
+/* =========================================
+   FOCO ACESSÍVEL
+========================================= */
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+    outline: 3px solid rgba(52,124,112,.25);
+    outline-offset: 3px;
+}
+
+/* =========================================
+   RESPONSIVIDADE
+========================================= */
+
+@media (max-width: 768px) {
+
+    body {
+        padding: 15px 10px;
+    }
+
+    .container {
+        padding: 25px 18px;
+        margin: 10px auto;
+        border-radius: 15px;
+    }
+
+    h2 {
+        font-size: 23px;
+    }
+
+    input,
+    select,
+    textarea {
+        padding: 13px;
+        font-size: 14px;
+    }
+
+    button {
+        font-size: 14px;
+        padding: 14px;
+    }
+}
+
+/* =========================================
+   CELULARES PEQUENOS
+========================================= */
+
+@media (max-width: 400px) {
+
+    .container {
+        padding: 20px 13px;
+    }
+
+    h2 {
+        font-size: 20px;
+    }
+}
+
+/* =========================================
+   ACABAMENTO FINAL
+========================================= */
+
+button:disabled {
+    opacity: .55;
+    cursor: not-allowed;
+    transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+    }
+}

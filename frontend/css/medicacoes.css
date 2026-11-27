@@ -1,0 +1,319 @@
+
+/* =====================================
+   HOSPITAL INOVA SAÚDE
+   MEDICAÇÕES PRESCRITAS
+   IDENTIDADE VISUAL PREMIUM
+   AZUL-PETROLEO | ESMERALDA | CHAMPAGNE
+===================================== */
+
+:root {
+    --primary: #205B5A;
+    --primary-dark: #123C42;
+    --primary-light: #E8F1EF;
+
+    --emerald: #347C70;
+    --gold: #C5A46D;
+    --gold-light: #F5EFE3;
+
+    --background: #F5F3EE;
+    --white: #FFFFFF;
+    --dark: #20383A;
+    --text: #526968;
+    --muted: #899B98;
+    --border: #DFE7E2;
+
+    --success: #287A61;
+    --warning: #B8873D;
+    --danger: #C94C4C;
+
+    --shadow: 0 10px 35px rgba(18, 60, 66, 0.09);
+    --radius: 16px;
+}
+
+/* =====================================
+   RESET GERAL
+===================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* =====================================
+   FUNDO
+===================================== */
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background:
+        radial-gradient(circle at top left, rgba(52,124,112,.07), transparent 35%),
+        linear-gradient(135deg, #F1F5F1, #F5F3EE, #EDF2EF);
+    color: var(--dark);
+    min-height: 100vh;
+    padding: 35px 20px;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* =====================================
+   CONTAINER PRINCIPAL
+===================================== */
+
+.container {
+    width: 100%;
+    max-width: 1050px;
+    margin: 25px auto;
+    padding: 35px;
+    background: var(--white);
+    border-radius: 18px;
+    border: 1px solid var(--border);
+    border-top: 4px solid var(--gold);
+    box-shadow: var(--shadow);
+    position: relative;
+}
+
+/* =====================================
+   TÍTULO
+===================================== */
+
+h2 {
+    color: var(--primary-dark);
+    font-size: 28px;
+    font-weight: 750;
+    margin-bottom: 30px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--border);
+    position: relative;
+    letter-spacing: -.4px;
+}
+
+h2::after {
+    content: "";
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 85px;
+    height: 3px;
+    background: var(--gold);
+    border-radius: 5px;
+}
+
+/* =====================================
+   LISTA DE MEDICAÇÕES
+===================================== */
+
+#listaMedicacoes {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+    align-items: stretch;
+}
+
+/* =====================================
+   CARTÕES DE MEDICAÇÃO
+===================================== */
+
+.card {
+    background: linear-gradient(145deg, #FFFFFF, #FAFCFA);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--emerald);
+    border-radius: 14px;
+    padding: 23px;
+    box-shadow: 0 4px 15px rgba(18,60,66,.055);
+    transition: all .3s ease;
+    overflow-wrap: anywhere;
+    position: relative;
+}
+
+.card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 26px rgba(18,60,66,.11);
+    border-color: #B9D0C5;
+    border-left-color: var(--gold);
+}
+
+/* DETALHE SUPERIOR */
+
+.card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 55px;
+    height: 3px;
+    background: var(--gold);
+    border-radius: 0 10px 0 5px;
+    opacity: .8;
+}
+
+/* =====================================
+   NOME DO PACIENTE
+===================================== */
+
+.card h3 {
+    color: var(--primary-dark);
+    font-size: 19px;
+    font-weight: 750;
+    margin-bottom: 18px;
+    padding-bottom: 13px;
+    border-bottom: 1px solid var(--border);
+    line-height: 1.4;
+}
+
+/* =====================================
+   INFORMAÇÕES
+===================================== */
+
+.card p {
+    color: var(--text);
+    font-size: 14px;
+    line-height: 1.75;
+    margin-bottom: 12px;
+    overflow-wrap: anywhere;
+}
+
+.card p:last-child {
+    margin-bottom: 0;
+}
+
+.card b {
+    color: var(--primary);
+    font-weight: 750;
+}
+
+/* =====================================
+   MENSAGEM VAZIA
+===================================== */
+
+#listaMedicacoes > p {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 40px 25px;
+    background: #F6F9F6;
+    border-radius: 13px;
+    color: var(--muted);
+    border: 1px dashed #C8D9D0;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+/* =====================================
+   DESTAQUE DE INFORMAÇÕES
+===================================== */
+
+.card strong {
+    color: var(--primary-dark);
+}
+
+/* =====================================
+   SELEÇÃO DE TEXTO
+===================================== */
+
+::selection {
+    background: var(--primary);
+    color: white;
+}
+
+/* =====================================
+   BARRA DE ROLAGEM
+===================================== */
+
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #EDF2EF;
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #A9C3B8;
+    border-radius: 10px;
+    border: 2px solid #EDF2EF;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--emerald);
+}
+
+/* =====================================
+   RESPONSIVIDADE
+===================================== */
+
+@media (max-width: 768px) {
+
+    body {
+        padding: 15px 10px;
+    }
+
+    .container {
+        padding: 25px 17px;
+        margin: 10px auto;
+        border-radius: 14px;
+    }
+
+    h2 {
+        font-size: 23px;
+        margin-bottom: 24px;
+    }
+
+    #listaMedicacoes {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .card {
+        padding: 18px;
+    }
+
+    .card h3 {
+        font-size: 18px;
+    }
+}
+
+@media (max-width: 400px) {
+
+    body {
+        padding: 10px 8px;
+    }
+
+    .container {
+        padding: 18px 13px;
+    }
+
+    h2 {
+        font-size: 21px;
+    }
+
+    .card {
+        padding: 16px;
+    }
+
+    .card h3 {
+        font-size: 17px;
+    }
+
+    .card p {
+        font-size: 13px;
+    }
+}
+
+/* =====================================
+   ACESSIBILIDADE E ACABAMENTO
+===================================== */
+
+*:focus-visible {
+    outline: 3px solid rgba(52,124,112,.30);
+    outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        transition-duration: .01ms !important;
+        animation-duration: .01ms !important;
+    }
+}

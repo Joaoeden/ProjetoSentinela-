@@ -1,0 +1,460 @@
+
+/* =================================
+   HOSPITAL SANTA MARIA
+   PAINEL MÉDICO
+   IDENTIDADE VISUAL PREMIUM
+   AZUL-PETROLEO | ESMERALDA | CHAMPAGNE
+================================= */
+
+:root {
+    --primary: #205B5A;
+    --primary-dark: #123C42;
+    --primary-medium: #347C70;
+    --primary-light: #E8F1EF;
+
+    --emerald: #347C70;
+    --gold: #C5A46D;
+    --gold-light: #F5EFE3;
+
+    --background: #F5F3EE;
+    --white: #FFFFFF;
+    --dark: #20383A;
+    --text: #526968;
+    --muted: #899B98;
+    --border: #DFE7E2;
+
+    --success: #287A61;
+    --warning: #B8873D;
+    --danger: #C94C4C;
+
+    --shadow: 0 10px 35px rgba(18, 60, 66, 0.09);
+}
+
+/* =================================
+   RESET GERAL
+================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+/* =================================
+   FUNDO
+================================= */
+
+body {
+    min-height: 100vh;
+    padding: 30px 18px;
+    background:
+        radial-gradient(circle at top left, rgba(52,124,112,.07), transparent 35%),
+        linear-gradient(135deg, #F1F5F1, #F5F3EE);
+    color: var(--dark);
+    -webkit-font-smoothing: antialiased;
+}
+
+/* =================================
+   CONTAINER PRINCIPAL
+================================= */
+
+.container {
+    width: 100%;
+    max-width: 1100px;
+    margin: 25px auto;
+    padding: 35px;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-top: 4px solid var(--gold);
+    border-radius: 18px;
+    box-shadow: var(--shadow);
+}
+
+/* =================================
+   TÍTULOS
+================================= */
+
+h2 {
+    color: var(--primary-dark);
+    font-size: 30px;
+    font-weight: 750;
+    margin-bottom: 28px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid var(--border);
+    position: relative;
+    letter-spacing: -.4px;
+}
+
+h2::after {
+    content: "";
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 90px;
+    height: 3px;
+    background: var(--gold);
+    border-radius: 5px;
+}
+
+h3 {
+    color: var(--primary);
+    font-size: 21px;
+    font-weight: 750;
+    margin-bottom: 15px;
+}
+
+/* =================================
+   LISTA DE PACIENTES
+================================= */
+
+#triagens {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 18px;
+    margin-bottom: 25px;
+    align-items: stretch;
+}
+
+/* =================================
+   CARTÕES
+================================= */
+
+.card {
+    background: linear-gradient(145deg, #FFFFFF, #FAFCFA);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--emerald);
+    border-radius: 14px;
+    padding: 22px;
+    box-shadow: 0 4px 14px rgba(18,60,66,.055);
+    transition: all .3s ease;
+    position: relative;
+    overflow-wrap: anywhere;
+}
+
+.card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 55px;
+    height: 3px;
+    background: var(--gold);
+    border-radius: 0 10px 0 5px;
+}
+
+.card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 25px rgba(18,60,66,.11);
+    border-color: #C3D6CD;
+}
+
+/* =================================
+   INFORMAÇÕES DOS PACIENTES
+================================= */
+
+.card h3 {
+    color: var(--primary-dark);
+    font-size: 19px;
+    font-weight: 750;
+    margin-bottom: 14px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+}
+
+.card p {
+    color: var(--text);
+    font-size: 14px;
+    line-height: 1.7;
+    margin-bottom: 9px;
+}
+
+.card b {
+    color: var(--primary);
+    font-weight: 750;
+}
+
+/* =================================
+   CLASSIFICAÇÃO DE RISCO
+   CORES PRESERVADAS PARA SEGURANÇA
+================================= */
+
+.baixo,
+.verde {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 20px;
+    background: #DCF3E5;
+    color: #176B43;
+    font-size: 12px;
+    font-weight: 800;
+    border: 1px solid #C2E7D0;
+}
+
+.medio,
+.amarelo {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 20px;
+    background: #FFF1CC;
+    color: #8B5A00;
+    font-size: 12px;
+    font-weight: 800;
+    border: 1px solid #F0DDA9;
+}
+
+.alto,
+.vermelho {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 20px;
+    background: #FFE5E5;
+    color: #B42332;
+    font-size: 12px;
+    font-weight: 800;
+    border: 1px solid #F4C5C5;
+}
+
+/* =================================
+   CAMPOS
+================================= */
+
+input,
+select,
+textarea {
+    display: block;
+    width: 100%;
+    padding: 14px 15px;
+    margin-bottom: 16px;
+    border: 1px solid #DCE6E0;
+    border-radius: 9px;
+    background: #FAFBF9;
+    color: var(--dark);
+    font-size: 14px;
+    outline: none;
+    transition: .25s;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: var(--emerald);
+    background: #FFFFFF;
+    box-shadow: 0 0 0 3px rgba(52,124,112,.12);
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: #A3B1AD;
+}
+
+textarea {
+    min-height: 110px;
+    resize: vertical;
+    line-height: 1.6;
+}
+
+/* =================================
+   PACIENTE SELECIONADO
+================================= */
+
+#paciente {
+    background: #EAF2EE;
+    border-color: #C5D9CF;
+    color: var(--primary-dark);
+    font-weight: 700;
+}
+
+/* =================================
+   BOTÕES
+================================= */
+
+button {
+    border: none;
+    border-radius: 9px;
+    padding: 13px 20px;
+    background: linear-gradient(120deg, #205B5A, #347C70);
+    color: #FFFFFF;
+    font-size: 14px;
+    font-weight: 750;
+    cursor: pointer;
+    transition: all .25s ease;
+}
+
+button:hover {
+    background: linear-gradient(120deg, #123C42, #205B5A);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 14px rgba(18,60,66,.18);
+}
+
+button:active {
+    transform: scale(.98);
+}
+
+.card button {
+    width: 100%;
+    margin-top: 12px;
+}
+
+/* =================================
+   DIVISÓRIA
+================================= */
+
+hr {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 30px 0;
+}
+
+/* =================================
+   ÁREA DA CONSULTA
+================================= */
+
+.container > h3 {
+    margin-bottom: 20px;
+    font-size: 23px;
+    color: var(--primary-dark);
+    padding-left: 13px;
+    border-left: 3px solid var(--gold);
+}
+
+/* =================================
+   CONSULTÓRIO
+================================= */
+
+.consultorio-input {
+    width: 100%;
+    max-width: 1100px;
+    margin: 20px auto;
+    padding: 20px 24px;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 14px;
+    background: #FFFFFF;
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--gold);
+    border-radius: 13px;
+    box-shadow: 0 5px 18px rgba(18,60,66,.06);
+}
+
+.consultorio-input label {
+    color: var(--primary-dark);
+    font-size: 14px;
+    font-weight: 750;
+}
+
+.consultorio-input input {
+    width: 85px;
+    margin: 0;
+    text-align: center;
+    font-size: 18px;
+    font-weight: 750;
+    background: #F1F5F1;
+    border-color: #DCE6E0;
+}
+
+.consultorio-input span {
+    color: var(--text);
+    font-size: 13px;
+}
+
+/* =================================
+   SELEÇÃO DE TEXTO
+================================= */
+
+::selection {
+    background: var(--primary);
+    color: #FFFFFF;
+}
+
+/* =================================
+   BARRA DE ROLAGEM
+================================= */
+
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #EDF2EF;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #A9C3B8;
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--emerald);
+}
+
+/* =================================
+   FOCO ACESSÍVEL
+================================= */
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+    outline: 3px solid rgba(52,124,112,.25);
+    outline-offset: 3px;
+}
+
+/* =================================
+   RESPONSIVIDADE
+================================= */
+
+@media (max-width: 700px) {
+
+    body {
+        padding: 12px;
+    }
+
+    .container {
+        padding: 22px 16px;
+        margin: 10px auto;
+        border-radius: 14px;
+    }
+
+    h2 {
+        font-size: 24px;
+    }
+
+    #triagens {
+        grid-template-columns: 1fr;
+    }
+
+    .consultorio-input {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .consultorio-input input {
+        width: 100%;
+    }
+
+    button {
+        width: 100%;
+    }
+}
+
+/* =================================
+   ACABAMENTO E ACESSIBILIDADE
+================================= */
+
+button:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+    transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        transition-duration: .01ms !important;
+        animation-duration: .01ms !important;
+    }
+}
